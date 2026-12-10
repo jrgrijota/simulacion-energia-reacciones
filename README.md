@@ -36,4 +36,4 @@ De momento solo en español.
 
 ## Licencia
 
-Código bajo licencia MIT ([LICENSE](LICENSE)). Contenidos didácticos bajo CC BY-NC-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+Código bajo licencia MIT ([LICENSE](LICENSE)). Contenidos didácticos bajo CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
