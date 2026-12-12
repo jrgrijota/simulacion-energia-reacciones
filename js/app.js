@@ -1,6 +1,6 @@
 /* Armazón común: estado, cabecera, paneles, preguntas, enlace para clase y teclado. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const MODOS = [['entalpia', 'Entalpía y enlaces', Ent, 'ent'], ['hess', 'Ley de Hess', Hess, 'hess'], ['born', 'Born-Haber', Born, 'born'], ['gibbs', 'Gibbs', Gib, 'gib']];
+const MODOS = [['entalpia', i18n.t("Entalpía y enlaces"), Ent, 'ent'], ['hess', i18n.t("Ley de Hess"), Hess, 'hess'], ['born', 'Born-Haber', Born, 'born'], ['gibbs', i18n.t("Gibbs"), Gib, 'gib']];
 let S = { modo: 'entalpia', cuenta: true, piensa: true, ent: Ent.ini(), hess: Hess.ini(), born: Born.ini(), gib: Gib.ini(),
   q: { entalpia: { i: 0, r: null }, hess: { i: 0, r: null }, born: { i: 0, r: null }, gibbs: { i: 0, r: null } } };
 const M = () => MODOS.find(m => m[0] == S.modo)[2];
@@ -16,16 +16,16 @@ function pinta(no = {}) {
   const hayVis = !!m.visor;
   $('#p-vis').hidden = $('#p-man').hidden = !hayVis; $('#p-dat').hidden = hayVis;
   if (hayVis) {
-    if (!no.vis) { $('#p-vis').innerHTML = `<svg width="400" height="360" viewBox="0 0 400 360" role="img" aria-label="Modelo de partículas">${DEFS}${m.visor()}</svg>`; mueve(); }
+    if (!no.vis) { $('#p-vis').innerHTML = `<svg width="400" height="360" viewBox="0 0 400 360" role="img" aria-label="${i18n.t('Modelo de partículas')}">${DEFS}${m.visor()}</svg>`; mueve(); }
     if (!no.man) $('#p-man').innerHTML = `<div class="pc"><h2>${m.titMan}</h2>${m.subMan ? `<span>${m.subMan}</span>` : ''}</div><div class="cuerpo">${m.mandos()}</div>`;
     $('#p-dat').innerHTML = '';
   } else { $('#p-vis').innerHTML = ''; $('#p-man').innerHTML = ''; $('#p-dat').innerHTML = m.datos(); }
-  $('#p-dia').innerHTML = `<div class="pc"><h2>${m.titDia}</h2><span>${m.notaDia}<button type="button" class="amp" data-a="amplia" title="Ampliar el diagrama" aria-label="Ampliar el diagrama">⤢</button></span></div><div class="lienzo"><svg width="572" height="606" viewBox="0 0 572 606" role="img" aria-label="${m.titDia}">${DEFS}${m.diagrama()}</svg></div>`;
-  $('#p-cue').innerHTML = `<div class="pc"><h2>La cuenta</h2><span>${m.sub}</span></div><div class="cuerpo">${m.cuenta()}</div>`;
+  $('#p-dia').innerHTML = `<div class="pc"><h2>${m.titDia}</h2><span>${m.notaDia}<button type="button" class="amp" data-a="amplia" title="${i18n.t('Ampliar el diagrama')}" aria-label="${i18n.t('Ampliar el diagrama')}">⤢</button></span></div><div class="lienzo"><svg width="572" height="606" viewBox="0 0 572 606" role="img" aria-label="${m.titDia}">${DEFS}${m.diagrama()}</svg></div>`;
+  $('#p-cue').innerHTML = i18n.t("<div class=\"pc\"><h2>La cuenta</h2><span>{0}</span></div><div class=\"cuerpo\">{1}</div>", { 0: m.sub, 1: m.cuenta() });
   if (!no.pie) pregunta();
   if (clave) {
     const sel = `[data-a="${clave[0]}"]` + (clave[1] != null ? `[data-v="${clave[1]}"]` : '');
-    let e = $(sel); if (e && e.disabled) e = $('#p-man [data-a="atras"]:not(:disabled)') || $('#p-man button:not(:disabled)');
+    let e = $(sel); if (e && e.disabled) e = $(i18n.t("#p-man [data-a=\"atras\"]:not(:disabled)")) || $(i18n.t("#p-man button:not(:disabled)"));
     if (e && e != document.activeElement) e.focus({ preventScroll: true });
   }
 }
@@ -36,10 +36,10 @@ function mueve() {
 
 function pregunta() {
   const l = PREG[S.modo], q = S.q[S.modo], p = l[q.i], resp = q.r != null;
-  let h = `<div class="pc"><h2>Piensa y comprueba</h2><span>${q.i + 1} de ${l.length}${resp ? ` <button type="button" class="btn peq" data-a="qsig" style="margin-left:8px">${q.i + 1 < l.length ? 'Siguiente ▸' : 'Otra vez ↺'}</button>` : ''}</span></div><div class="pien${resp ? ' resp' : ''}"><p>${p.p}</p>`;
+  let h = i18n.t("<div class=\"pc\"><h2>Piensa y comprueba</h2><span>{0} de {1}{2}</span></div><div class=\"pien{3}\"><p>{4}</p>", { 0: q.i + 1, 1: l.length, 2: resp ? ` <button type="button" class="btn peq" data-a="qsig" style="margin-left:8px">${q.i + 1 < l.length ? i18n.t("Siguiente ▸") : i18n.t("Otra vez ↺")}</button>` : '', 3: resp ? i18n.t(" resp") : '', 4: p.p });
   if (!resp) h += p.o.map((o, i) => `<button type="button" class="op" data-a="resp" data-v="${i}"><i></i>${o}</button>`).join('');
   else {
-    h += `<div class="op ok"><i></i><span>${p.o[p.ok]}</span></div><div class="expl"><b class="${q.r == p.ok ? 'bien' : 'sube'}">${q.r == p.ok ? 'Correcto.' : 'No es eso.'}</b> ${p.e}</div>`;
+    h += `<div class="op ok"><i></i><span>${p.o[p.ok]}</span></div><div class="expl"><b class="${q.r == p.ok ? 'bien' : 'sube'}">${q.r == p.ok ? i18n.t("Correcto.") : i18n.t("No es eso.")}</b> ${p.e}</div>`;
   }
   $('#p-pie').innerHTML = h + '</div>';
 }
@@ -77,7 +77,7 @@ function direccion() {
   u.search = q.toString(); u.hash = ''; return u.href;
 }
 $('#b-enlace').onclick = () => {
-  const u = direccion(), ok = () => tostada('Enlace copiado: abre la simulación tal como la ves ahora'), no = () => tostada(u);
+  const u = direccion(), ok = () => tostada(i18n.t("Enlace copiado: abre la simulación tal como la ves ahora")), no = () => tostada(u);
   try { navigator.clipboard.writeText(u).then(ok, no); } catch (e) { no(); }
 };
 $('#b-ayuda').onclick = () => $('#dlg-ayuda').showModal();

@@ -17,8 +17,8 @@ ${[['fs', SUB], ['fb', BAJ], ['fv', VER], ['fg', '#8a98a4'], ['fk', INK]].map(([
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* número con coma decimal y signo menos tipográfico */
-const num = (v, d = 0) => { const r = Math.abs(v).toFixed(d).replace('.', ','); return (v < 0 && +Math.abs(v).toFixed(d) !== 0 ? '−' : '') + r; };
-const sig = (v, d = 0) => { const z = +Math.abs(v).toFixed(d) === 0; return (z ? '' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(d).replace('.', ','); };
+const num = (v, d = 0) => { const r = Math.abs(v).toFixed(d).replace('.', i18n.lang === 'en' ? '.' : ','); return (v < 0 && +Math.abs(v).toFixed(d) !== 0 ? '−' : '') + r; };
+const sig = (v, d = 0) => { const z = +Math.abs(v).toFixed(d) === 0; return (z ? '' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(d).replace('.', i18n.lang === 'en' ? '.' : ','); };
 const col = v => v > 0 ? SUB : BAJ;
 const cls = v => v > 0 ? 'sube' : 'baja';
 
@@ -69,7 +69,8 @@ function coef(c) {
 }
 /* un lado de una ecuación; los elementos gaseosos sueltos (O₂, H₂) van al final */
 const pesoEsp = e => /^(O₂|H₂|N₂|Cl₂)\(/.test(e) ? (e[0] == 'O' ? 2 : 1) : 0;
-const lado = o => Object.entries(o).filter(([, c]) => Math.abs(c) > 1e-9).sort((a, b) => pesoEsp(a[0]) - pesoEsp(b[0])).map(([e, c]) => coef(c) + e).join(' + ');
+const lado = o => Object.entries(o).filter(([, c]) => Math.abs(c) > 1e-9).sort((a, b) => pesoEsp(a[0]) - pesoEsp(b[0])).map(([e, c]) => coef(c) + espL(e)).join(' + ');
+const espL = e => e.replace(/\((grafito|diamante)\)/, (m, g) => '(' + i18n.t(g) + ')');
 
 /* moléculas pequeñas para los modelos (centro x, y; escala; giro en grados) */
 const MOL = {

@@ -6,7 +6,13 @@
     <title>Energía de las reacciones — Entalpía, Hess, Born-Haber y Gibbs</title>
     <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
     <meta name="description" content="Termoquímica para Bachillerato con diagramas a escala que se construyen paso a paso: entalpía y energías de enlace, ley de Hess, ciclo de Born-Haber y energía de Gibbs.">
-    <link rel="canonical" href="https://simulaciencia.es/simulaciones/energia-reacciones/">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/energia-reacciones/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'energia-reacciones/';})();</script>
+    <script src="js/i18n-en.js"></script>
+    <script src="js/i18n-ca.js"></script>
+    <script src="js/i18n-eu.js"></script>
+    <script src="js/i18n-gl.js"></script>
+    <script src="js/i18n.js"></script>
     <link rel="stylesheet" href="css/estilo.css?v=1">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/estadisticas.js" data-sim="sim-energia-reacciones"></script>
@@ -26,7 +32,7 @@
             <button type="button" class="ico" id="b-completa" title="Pantalla completa" aria-label="Pantalla completa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
         <div class="menu" id="menu" hidden>
-            <label><input type="checkbox" id="o-cuenta"> Ocultar «La cuenta» <small>para que la clase la haga antes</small></label>
+            <label><input type="checkbox" id="o-cuenta"> <span data-i18n="menu-cuenta">Ocultar «La cuenta» <small>para que la clase la haga antes</small></span></label>
             <label><input type="checkbox" id="o-piensa"> Ocultar las preguntas</label>
         </div>
     </header>
@@ -43,17 +49,17 @@
 <dialog id="dlg-ayuda" class="dlg">
     <h2>Cómo se usa</h2>
     <div class="dlg-c">
-        <p>La idea que une los cuatro modos es una sola: <b>la energía como niveles y caminos</b>. Subir <b class="sube">absorbe</b> energía, bajar la <b class="baja">desprende</b>, y da igual por dónde se vaya: solo importan el principio y el final. Todos los diagramas están <b>a escala</b>.</p>
+        <p data-i18n="ayuda-1">La idea que une los cuatro modos es una sola: <b>la energía como niveles y caminos</b>. Subir <b class="sube">absorbe</b> energía, bajar la <b class="baja">desprende</b>, y da igual por dónde se vaya: solo importan el principio y el final. Todos los diagramas están <b>a escala</b>.</p>
         <ul>
-            <li><b>Entalpía y enlaces.</b> Cada pulsación rompe o forma un enlace. Romper siempre absorbe y formar siempre desprende. Al terminar aparece ΔH y el termómetro del entorno cambia: supone que reacciona 0,1 mol en un recipiente rodeado de 1 kg de agua.</li>
-            <li><b>El camino por los átomos sueltos es un camino de cálculo.</b> Las moléculas no se deshacen del todo antes de reaccionar. Tampoco es la energía de activación: la barrera real es mucho más baja y la puedes ver en <a href="https://simulaciencia.es/simulaciones/velocidad-reaccion/" target="_blank" rel="noopener">Velocidad de reacción</a>.</li>
-            <li><b>Comparar con el dato experimental.</b> Las energías de enlace de las tablas son valores medios de muchas moléculas, así que la cuenta es una buena aproximación, no el valor exacto. Además valen para gases: si el agua acaba líquida hay que añadir el escalón de la condensación.</li>
-            <li><b>Ley de Hess.</b> Usa las reacciones dato, dales la vuelta (cambia el signo de ΔH) o multiplícalas (se multiplica ΔH) hasta que su suma sea la reacción objetivo. Con entalpías de formación el camino pasa por los elementos y sale «productos menos reactivos».</li>
-            <li><b>Born-Haber.</b> Es la ley de Hess aplicada a un cristal iónico. Aquí todos los valores son la ΔH del proceso tal como está escrito: si el nivel baja, es negativo. Por eso la afinidad electrónica del cloro y la energía reticular son negativas. Otros libros dan la afinidad como energía desprendida (positiva) o definen la energía reticular al romper la red (positiva): es lo mismo con el signo cambiado.</li>
-            <li><b>Gibbs.</b> ΔG = ΔH − T · ΔS. Si ΔG es negativa, la reacción es espontánea: puede ocurrir por sí sola. No dice a qué velocidad. Se suele decir que la entropía mide el «desorden»; es más exacto pensar en de cuántas maneras se pueden repartir las partículas y la energía. Por eso aumenta cuando aparece un gas.</li>
-            <li><b>Enlace para clase</b> copia una dirección que abre la simulación tal como está. En <b>Opciones para clase</b> puedes ocultar «La cuenta» para que la clase la haga antes. Con ⤢ se amplía el diagrama. Las teclas ← y → retroceden y avanzan un paso.</li>
+            <li data-i18n="ayuda-2"><b>Entalpía y enlaces.</b> Cada pulsación rompe o forma un enlace. Romper siempre absorbe y formar siempre desprende. Al terminar aparece ΔH y el termómetro del entorno cambia: supone que reacciona 0,1 mol en un recipiente rodeado de 1 kg de agua.</li>
+            <li data-i18n="ayuda-3"><b>El camino por los átomos sueltos es un camino de cálculo.</b> Las moléculas no se deshacen del todo antes de reaccionar. Tampoco es la energía de activación: la barrera real es mucho más baja y la puedes ver en <a href="https://simulaciencia.es/simulaciones/velocidad-reaccion/" target="_blank" rel="noopener">Velocidad de reacción</a>.</li>
+            <li data-i18n="ayuda-4"><b>Comparar con el dato experimental.</b> Las energías de enlace de las tablas son valores medios de muchas moléculas, así que la cuenta es una buena aproximación, no el valor exacto. Además valen para gases: si el agua acaba líquida hay que añadir el escalón de la condensación.</li>
+            <li data-i18n="ayuda-5"><b>Ley de Hess.</b> Usa las reacciones dato, dales la vuelta (cambia el signo de ΔH) o multiplícalas (se multiplica ΔH) hasta que su suma sea la reacción objetivo. Con entalpías de formación el camino pasa por los elementos y sale «productos menos reactivos».</li>
+            <li data-i18n="ayuda-6"><b>Born-Haber.</b> Es la ley de Hess aplicada a un cristal iónico. Aquí todos los valores son la ΔH del proceso tal como está escrito: si el nivel baja, es negativo. Por eso la afinidad electrónica del cloro y la energía reticular son negativas. Otros libros dan la afinidad como energía desprendida (positiva) o definen la energía reticular al romper la red (positiva): es lo mismo con el signo cambiado.</li>
+            <li data-i18n="ayuda-7"><b>Gibbs.</b> ΔG = ΔH − T · ΔS. Si ΔG es negativa, la reacción es espontánea: puede ocurrir por sí sola. No dice a qué velocidad. Se suele decir que la entropía mide el «desorden»; es más exacto pensar en de cuántas maneras se pueden repartir las partículas y la energía. Por eso aumenta cuando aparece un gas.</li>
+            <li data-i18n="ayuda-8"><b>Enlace para clase</b> copia una dirección que abre la simulación tal como está. En <b>Opciones para clase</b> puedes ocultar «La cuenta» para que la clase la haga antes. Con ⤢ se amplía el diagrama. Las teclas ← y → retroceden y avanzan un paso.</li>
         </ul>
-        <p class="fino"><b>Datos.</b> Entalpías de formación, entropías, energías de ionización y afinidades electrónicas: <i>CRC Handbook of Chemistry and Physics</i> (97.ª ed.), a 25 °C y 1 bar (condiciones estándar), redondeadas. Las energías de enlace de H₂, Cl₂, O₂, N₂, HCl y NO son las de esas moléculas, calculadas con las mismas tablas; las de C–H (413), O–H (463), C=O del CO₂ (799), N–H (391), C–C (348) y C=C (614) son los valores medios habituales en los libros de Bachillerato. La segunda afinidad electrónica del oxígeno (+744 kJ/mol) no se puede medir: es un valor estimado. En Gibbs se supone que ΔH y ΔS no cambian con la temperatura, así que las temperaturas de cambio son aproximadas.</p>
+        <p class="fino" data-i18n="ayuda-9"><b>Datos.</b> Entalpías de formación, entropías, energías de ionización y afinidades electrónicas: <i>CRC Handbook of Chemistry and Physics</i> (97.ª ed.), a 25 °C y 1 bar (condiciones estándar), redondeadas. Las energías de enlace de H₂, Cl₂, O₂, N₂, HCl y NO son las de esas moléculas, calculadas con las mismas tablas; las de C–H (413), O–H (463), C=O del CO₂ (799), N–H (391), C–C (348) y C=C (614) son los valores medios habituales en los libros de Bachillerato. La segunda afinidad electrónica del oxígeno (+744 kJ/mol) no se puede medir: es un valor estimado. En Gibbs se supone que ΔH y ΔS no cambian con la temperatura, así que las temperaturas de cambio son aproximadas.</p>
     </div>
     <form method="dialog"><button class="btn pri">Cerrar</button></form>
 </dialog>
