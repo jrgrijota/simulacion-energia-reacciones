@@ -306,5 +306,12 @@ window.I18N_GL = {
   "Todo ⏭": "Todo ⏭",
   "grafito": "grafito",
   "diamante": "diamante",
-  "Termómetro del entorno: {0} grados": "Termómetro do contorno: {0} graos"
+  "Termómetro del entorno: {0} grados": "Termómetro do contorno: {0} graos",
+  "<span class=\"rot\">Reacción</span>{0}{1}<div class=\"ec\">{2}{3}</div>": "<span class=\"rot\">Reacción</span>{0}{1}<div class=\"ec\">{2}{3}</div>",
+  "<div class=\"tit sube\"><i style=\"background:var(--sube)\"></i>Romper enlaces: absorbe</div><table class=\"cu\">{0}\n      <tr class=\"t\"><td>{1}</td><td class=\"n sube\">{2}</td></tr></table>\n      <div class=\"tit baja\" style=\"margin-top:9px\"><i style=\"background:var(--baja)\"></i>Formar enlaces: desprende</div><table class=\"cu\">{3}\n      <tr class=\"t\"><td>{4}</td><td class=\"n baja\">{5}</td></tr>\n      {6}</table>": "<div class=\"tit sube\"><i style=\"background:var(--sube)\"></i>Romper enlaces: absorbe</div><table class=\"cu\">{0}\n      <tr class=\"t\"><td>{1}</td><td class=\"n sube\">{2}</td></tr></table>\n      <div class=\"tit baja\" style=\"margin-top:9px\"><i style=\"background:var(--baja)\"></i>Formar enlaces: desprende</div><table class=\"cu\">{3}\n      <tr class=\"t\"><td>{4}</td><td class=\"n baja\">{5}</td></tr>\n      {6}</table>",
+  "<span class=\"rot\">Sal</span>{0}\n      <span class=\"rot\" style=\"margin-left:10px\">Incógnita</span>{1}\n      <div class=\"ec\">{2}(s) + {3}{4}(g) → {5}(s)<span class=\"dh bien\">ΔH<sub>f</sub> = {6} kJ</span></div>": "<span class=\"rot\">Sal</span>{0}\n      <span class=\"rot\" style=\"margin-left:10px\">Incógnita</span>{1}\n      <div class=\"ec\">{2}(s) + {3}{4}(g) → {5}(s)<span class=\"dh bien\">ΔH<sub>f</sub> = {6} kJ</span></div>",
+  "<b>Paso {0} de {1}:</b> {2}": "<b>Paso {0} de {1}:</b> {2}",
+  "<table class=\"cu\">{0}<tr class=\"t\"><td>Suma de 1 a {1}</td><td class=\"n\">{2}</td></tr></table>": "<table class=\"cu\">{0}<tr class=\"t\"><td>Suma de 1 a {1}</td><td class=\"n\">{2}</td></tr></table>",
+  "ΔH<sub>f</sub> = (suma de 1 a {0}) + {1}<br>": "ΔH<sub>f</sub> = (suma de 1 a {0}) + {1}<br>",
+  "<span class=\"rot\">Proceso</span>{0}\n      <div class=\"ec{1}\">{2}<span class=\"dh {3}\">ΔG = {4} kJ</span></div>": "<span class=\"rot\">Proceso</span>{0}\n      <div class=\"ec{1}\">{2}<span class=\"dh {3}\">ΔG = {4} kJ</span></div>"
 };

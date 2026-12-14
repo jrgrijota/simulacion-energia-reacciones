@@ -311,5 +311,7 @@ window.I18N_CA = {
   "Todo ⏭": "Tot ⏭",
   "grafito": "grafit",
   "diamante": "diamant",
-  "Termómetro del entorno: {0} grados": "Termòmetre de l’entorn: {0} graus"
+  "Termómetro del entorno: {0} grados": "Termòmetre de l’entorn: {0} graus",
+  "<table class=\"cu\">{0}<tr class=\"t\"><td>Suma de 1 a {1}</td><td class=\"n\">{2}</td></tr></table>": "<table class=\"cu\">{0}<tr class=\"t\"><td>Suma de 1 a {1}</td><td class=\"n\">{2}</td></tr></table>",
+  "ΔH<sub>f</sub> = (suma de 1 a {0}) + {1}<br>": "ΔH<sub>f</sub> = (suma de 1 a {0}) + {1}<br>"
 };
