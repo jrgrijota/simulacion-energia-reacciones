@@ -1,5 +1,5 @@
 :root{--bg:#e9eef2;--pan:#fff;--lin:#cfd8e0;--lin2:#e3e9ee;--ink:#14212d;--mut:#4a5b68;--acc:#005a80;--accbg:#e2f0f6;
- --sube:#a84a00;--subebg:#fdeedd;--baja:#005a80;--bajabg:#e2f0f6;--bien:#17663f;--bienbg:#e4f3ea;--gris:#6f7f8c}
+ --sube:#a84a00;--subebg:#fdeedd;--baja:#005a80;--bajabg:#e2f0f6;--bien:#17663f;--bienbg:#e4f3ea;--gris:#5f6e7a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg)}
 body{color:var(--ink);font:15px/1.35 Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
