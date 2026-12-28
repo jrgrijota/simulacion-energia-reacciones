@@ -16,11 +16,11 @@ function pinta(no = {}) {
   const hayVis = !!m.visor;
   $('#p-vis').hidden = $('#p-man').hidden = !hayVis; $('#p-dat').hidden = hayVis;
   if (hayVis) {
-    if (!no.vis) { $('#p-vis').innerHTML = `<svg width="400" height="360" viewBox="0 0 400 360" role="img" aria-label="${i18n.t('Modelo de partículas')}">${DEFS}${m.visor()}</svg>`; mueve(); }
+    if (!no.vis) { $('#p-vis').innerHTML = `<svg width="400" height="360" viewBox="0 0 400 360" role="group" aria-label="${i18n.t('Modelo de partículas')}">${DEFS}${m.visor()}</svg>`; mueve(); }
     if (!no.man) $('#p-man').innerHTML = `<div class="pc"><h2>${m.titMan}</h2>${m.subMan ? `<span>${m.subMan}</span>` : ''}</div><div class="cuerpo">${m.mandos()}</div>`;
     $('#p-dat').innerHTML = '';
   } else { $('#p-vis').innerHTML = ''; $('#p-man').innerHTML = ''; $('#p-dat').innerHTML = m.datos(); }
-  $('#p-dia').innerHTML = `<div class="pc"><h2>${m.titDia}</h2><span>${m.notaDia}<button type="button" class="amp" data-a="amplia" title="${i18n.t('Ampliar el diagrama')}" aria-label="${i18n.t('Ampliar el diagrama')}">⤢</button></span></div><div class="lienzo"><svg width="572" height="606" viewBox="0 0 572 606" role="img" aria-label="${m.titDia}">${DEFS}${m.diagrama()}</svg></div>`;
+  $('#p-dia').innerHTML = `<div class="pc"><h2>${m.titDia}</h2><span>${m.notaDia}<button type="button" class="amp" data-a="amplia" title="${i18n.t('Ampliar el diagrama')}" aria-label="${i18n.t('Ampliar el diagrama')}">⤢</button></span></div><div class="lienzo" tabindex="0"><svg width="572" height="606" viewBox="0 0 572 606" role="img" aria-label="${m.titDia}">${DEFS}${m.diagrama()}</svg></div>`;
   $('#p-cue').innerHTML = i18n.t("<div class=\"pc\"><h2>La cuenta</h2><span>{0}</span></div><div class=\"cuerpo\">{1}</div>", { 0: m.sub, 1: m.cuenta() });
   if (!no.pie) pregunta();
   if (clave) {
@@ -91,11 +91,13 @@ $('#b-completa').onclick = () => { if (document.fullscreenElement) document.exit
 
 /* la escena está dibujada a 1366 × 768 y se escala entera a la ventana; en pantallas estrechas pasa a una columna */
 function ajusta() {
-  const e = $('#app'), mov = innerWidth < 900;
+  // clientWidth: ancho real de la pantalla del móvil (innerWidth crece con el #app de 1366 px y nunca entraba en modo móvil)
+  const iw = document.documentElement.clientWidth || innerWidth, ih = document.documentElement.clientHeight || innerHeight;
+  const e = $('#app'), mov = iw < 900;
   document.body.classList.toggle('movil', mov);
   if (mov) { e.style.transform = ''; e.style.left = e.style.top = ''; return; }
-  const k = Math.min(innerWidth / 1366, innerHeight / 768);
-  e.style.transform = `scale(${k})`; e.style.left = Math.max(0, (innerWidth - 1366 * k) / 2) + 'px'; e.style.top = Math.max(0, (innerHeight - 768 * k) / 2) + 'px';
+  const k = Math.min(iw / 1366, ih / 768);
+  e.style.transform = `scale(${k})`; e.style.left = Math.max(0, (iw - 1366 * k) / 2) + 'px'; e.style.top = Math.max(0, (ih - 768 * k) / 2) + 'px';
 }
 addEventListener('resize', ajusta);
 
